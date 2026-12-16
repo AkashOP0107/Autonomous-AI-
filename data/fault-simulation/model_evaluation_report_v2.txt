@@ -1,0 +1,79 @@
+
+========== MODEL V2 ==========
+
+              precision    recall  f1-score   support
+
+      NORMAL       0.65      0.82      0.73       200
+     ANOMALY       0.90      0.78      0.84       400
+
+    accuracy                           0.80       600
+   macro avg       0.78      0.80      0.78       600
+weighted avg       0.82      0.80      0.80       600
+
+
+Confusion Matrix:
+
+[[164  36]
+ [ 87 313]]
+
+Category-wise anomaly detection:
+
+v2_prediction       ANOMALY  NORMAL
+fault_type                         
+CPU_OVERLOAD            100       0
+MEMORY_OVERLOAD         100       0
+NETWORK_CONGESTION      100       0
+NORMAL                   36     164
+PACKET_ERRORS            13      87
+
+Fault-category detection rates:
+
+CPU_OVERLOAD: 100/100 (100.00%)
+
+MEMORY_OVERLOAD: 100/100 (100.00%)
+
+NETWORK_CONGESTION: 100/100 (100.00%)
+
+NORMAL: 36/200 (18.00%)
+
+PACKET_ERRORS: 13/100 (13.00%)
+
+
+========== MODEL V3 ==========
+
+              precision    recall  f1-score   support
+
+      NORMAL       0.65      0.84      0.74       200
+     ANOMALY       0.91      0.78      0.84       400
+
+    accuracy                           0.80       600
+   macro avg       0.78      0.81      0.79       600
+weighted avg       0.82      0.80      0.80       600
+
+
+Confusion Matrix:
+
+[[168  32]
+ [ 89 311]]
+
+Category-wise anomaly detection:
+
+v3_prediction       ANOMALY  NORMAL
+fault_type                         
+CPU_OVERLOAD            100       0
+MEMORY_OVERLOAD         100       0
+NETWORK_CONGESTION      100       0
+NORMAL                   32     168
+PACKET_ERRORS            11      89
+
+Fault-category detection rates:
+
+CPU_OVERLOAD: 100/100 (100.00%)
+
+MEMORY_OVERLOAD: 100/100 (100.00%)
+
+NETWORK_CONGESTION: 100/100 (100.00%)
+
+NORMAL: 32/200 (16.00%)
+
+PACKET_ERRORS: 11/100 (11.00%)

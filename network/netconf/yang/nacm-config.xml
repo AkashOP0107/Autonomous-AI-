@@ -1,0 +1,67 @@
+<nacm xmlns="urn:ietf:params:xml:ns:yang:ietf-netconf-acm">
+
+    <enable-nacm>true</enable-nacm>
+
+    <read-default>permit</read-default>
+    <write-default>deny</write-default>
+    <exec-default>permit</exec-default>
+
+    <groups>
+        <group>
+            <name>network-admins</name>
+            <user-name>adith</user-name>
+        </group>
+        <group>
+            <name>network-remediators</name>
+            <user-name>network-remediation-worker</user-name>
+        </group>
+    </groups>
+
+    <rule-list>
+        <name>network-admin-rules</name>
+        <group>network-admins</group>
+
+        <rule>
+            <name>allow-router-configuration</name>
+            <module-name>autonomous-network-device</module-name>
+            <access-operations>*</access-operations>
+            <action>permit</action>
+        </rule>
+
+        <rule>
+            <name>publish-ai-analysis</name>
+            <module-name>autonomous-network-ai</module-name>
+            <access-operations>create update</access-operations>
+            <action>permit</action>
+        </rule>
+
+        <rule>
+            <name>manage-approved-remediations</name>
+            <module-name>autonomous-network-remediation</module-name>
+            <access-operations>*</access-operations>
+            <action>permit</action>
+        </rule>
+    </rule-list>
+
+    <rule-list>
+        <name>network-remediation-worker-rules</name>
+        <group>network-remediators</group>
+
+        <rule>
+            <name>record-remediation-execution</name>
+            <module-name>autonomous-network-remediation</module-name>
+            <path xmlns:anr="urn:autonomous-network:remediation">/anr:remediation/anr:request/anr:execution-state</path>
+            <access-operations>create update</access-operations>
+            <action>permit</action>
+        </rule>
+
+        <rule>
+            <name>apply-interface-admin-state</name>
+            <module-name>autonomous-network-device</module-name>
+            <path xmlns:and="urn:autonomous-network:device">/and:router/and:interface/and:admin-status</path>
+            <access-operations>create update</access-operations>
+            <action>permit</action>
+        </rule>
+    </rule-list>
+
+</nacm>

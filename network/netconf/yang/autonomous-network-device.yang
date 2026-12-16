@@ -1,0 +1,66 @@
+module autonomous-network-device {
+    yang-version 1.1;
+
+    namespace "urn:autonomous-network:device";
+    prefix and;
+
+    import ietf-inet-types {
+        prefix inet;
+    }
+
+    organization
+        "Autonomous Network AI Project";
+
+    description
+        "YANG model for simulated network device configuration.";
+
+    revision 2026-11-30 {
+        description
+            "Initial Router-01 configuration model.";
+    }
+
+    container router {
+        description
+            "Simulated router configuration.";
+
+        leaf hostname {
+            type string {
+                length "1..64";
+            }
+            mandatory true;
+            description "Router hostname.";
+        }
+
+        leaf management-ip {
+            type inet:ipv4-address;
+            mandatory true;
+            description "Router management IPv4 address.";
+        }
+
+        list interface {
+            key "name";
+
+            description "Router network interfaces.";
+
+            leaf name {
+                type string;
+            }
+
+            leaf admin-status {
+                type enumeration {
+                    enum up;
+                    enum down;
+                }
+                default up;
+            }
+
+            leaf ipv4-address {
+                type inet:ipv4-address;
+            }
+
+            leaf description {
+                type string;
+            }
+        }
+    }
+}

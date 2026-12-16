@@ -1,0 +1,17 @@
+<router xmlns="urn:autonomous-network:device">
+    <hostname>Router-01</hostname>
+    <management-ip>192.168.1.1</management-ip>
+
+    <interface>
+        <name>eth0</name>
+        <admin-status>up</admin-status>
+        <ipv4-address>192.168.1.1</ipv4-address>
+        <description>Main network interface</description>
+    </interface>
+
+    <interface>
+        <name>eth1</name>
+        <admin-status>down</admin-status>
+        <description>Secondary network interface</description>
+    </interface>
+</router>

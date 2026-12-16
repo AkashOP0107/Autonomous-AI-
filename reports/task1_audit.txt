@@ -1,0 +1,62 @@
+
+========== TASK 1 REQUIREMENTS AUDIT ==========
+NETCONF port: AVAILABLE
+RESTCONF IPv6 port: AVAILABLE
+PostgreSQL: AVAILABLE
+Sysrepo: AVAILABLE
+NETCONF client key: AVAILABLE
+NETCONF host key: AVAILABLE
+Host public key: AVAILABLE
+Host DER key: AVAILABLE
+Keystore candidate: AVAILABLE
+Public key candidate: AVAILABLE
+Shared authentication module: AVAILABLE
+
+========== AUTHENTICATION FILES ==========
+ai-engine/integration/netconf_auth.py: EXISTS
+ai-engine/integration/ai_netconf_restconf_monitor.py: EXISTS
+ai-engine/integration/apply_approved_remediation.py: EXISTS
+network/restconf/README.md: EXISTS
+
+========== KEY FINGERPRINTS ==========
+3072 SHA256:dmIQ96X8RvyPMC2TK+PgGOmz91K3kym8cONbprohSos autonomous-network-ai-publisher (RSA)
+3072 SHA256:/SFcpgC56iL+PJhPbxjICiu038aZKSg3+hoO8d2kDrw autonomous-network-ai-netconf-host-v2 (RSA)
+
+========== RESTCONF PROCESS ==========
+2456 /home/adith/autonomous-network-ai/third_party/rousette/build-integration/rousette
+24543 /usr/lib/git-core/git remote-https origin https://github.com/CESNET/rousette.git
+24544 /usr/lib/git-core/git-remote-https origin https://github.com/CESNET/rousette.git
+24582 /bin/sh -c pgrep -af rousette
+
+
+========== NETCONF PROCESS ==========
+2433 /usr/local/sbin/netopeer2-server -d -p /tmp/netopeer2-server.pid
+24584 /bin/sh -c pgrep -af netopeer2
+
+
+========== YANG MODULES ==========
+ietf-crypto-types                      | 2024-10-10 | I     | adith:adith   | 600           | 600           | cleartext-passwords cleartext-private-keys                                                   
+ietf-keystore                          | 2024-10-10 | I     | adith:adith   | 600           | 600           | central-keystore-supported inline-definitions-supported asymmetric-keys                      
+ietf-netconf-server                    | 2025-04-24 | I     | adith:adith   | 600           | 600           | ssh-listen tls-listen ssh-call-home tls-call-home central-netconf-server-supported           
+ietf-ssh-server                        | 2024-10-10 | I     | adith:adith   | 600           | 600           | local-users-supported local-user-auth-publickey local-user-auth-password local-user-auth-none
+ietf-truststore                        | 2024-10-10 | I     | adith:adith   | 600           | 600           | central-truststore-supported inline-definitions-supported certificates public-keys           
+
+========== PYTHON DEPENDENCIES ==========
+No broken requirements found.
+
+
+========== TASK 1 REMAINING REQUIREMENTS ==========
+
+1. Validate new keystore candidate.
+2. Validate combined NETCONF and keystore configuration.
+3. Import the new host key into Sysrepo.
+4. Safely rotate the compromised NETCONF host key.
+5. Update the verified known_hosts entry.
+6. Enable public-key authentication for adith.
+7. Preserve keyboard-interactive recovery authentication.
+8. Verify public-key-only NETCONF authentication.
+9. Verify RESTCONF Basic Authentication.
+10. Verify the AI report publisher.
+
+
+========== AUDIT COMPLETE ==========

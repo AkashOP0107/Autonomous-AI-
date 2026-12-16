@@ -1,0 +1,94 @@
+module autonomous-network-ai {
+    yang-version 1.1;
+
+    namespace "urn:autonomous-network:ai";
+    prefix anai;
+
+    import ietf-yang-types {
+        prefix yang;
+    }
+
+    organization "Autonomous Network AI Project";
+    description
+        "Stores AI fault analysis reports. This module contains findings and
+         recommendations only; it does not configure the managed router.";
+
+    revision 2026-12-03 {
+        description "Initial RESTCONF report model for AI analysis.";
+    }
+
+    container analysis-report {
+        description "Latest AI analysis published by the monitoring service.";
+        presence "An AI report is available.";
+
+        leaf device-name {
+            type string {
+                length "1..128";
+            }
+        }
+
+        leaf collected-at {
+            type yang:date-and-time;
+            mandatory true;
+        }
+
+        leaf fault-type {
+            type string;
+            mandatory true;
+        }
+
+        leaf confidence {
+            type decimal64 {
+                fraction-digits 2;
+                range "0..100";
+            }
+            mandatory true;
+        }
+
+        leaf anomaly-status {
+            type enumeration {
+                enum normal;
+                enum anomaly;
+            }
+            mandatory true;
+        }
+
+        leaf anomaly-score {
+            type decimal64 {
+                fraction-digits 6;
+            }
+            mandatory true;
+        }
+
+        leaf severity {
+            type string;
+            mandatory true;
+        }
+
+        leaf root-cause {
+            type string;
+            mandatory true;
+        }
+
+        leaf explanation {
+            type string;
+            mandatory true;
+        }
+
+        leaf-list rule-flag {
+            type string;
+        }
+
+        leaf-list recommended-action {
+            type string;
+        }
+
+        leaf approval-status {
+            type enumeration {
+                enum not-required;
+                enum awaiting-administrator-approval;
+            }
+            mandatory true;
+        }
+    }
+}
